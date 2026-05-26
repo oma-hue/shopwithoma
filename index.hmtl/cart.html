@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart</title>
+
+    <style>
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #ffe6f2;
+
+        }
+
+        /* HEADER */
+
+        header {
+
+            background: hotpink;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+
+        }
+
+        header h1 {
+
+            font-size: 40px;
+
+        }
+
+        /* CONTAINER */
+
+        .cart-container {
+
+            width: 90%;
+
+            margin: 30px auto;
+
+        }
+
+        /* CART ITEM */
+
+        .cart-item {
+
+            background: white;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 20px;
+
+            margin-bottom: 20px;
+
+            border-radius: 20px;
+
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .cart-item img {
+
+            width: 120px;
+
+            border-radius: 15px;
+
+        }
+
+        /* INFO */
+
+        .product-info {
+
+            flex: 1;
+
+            padding: 20px;
+
+        }
+
+        .product-info h3 {
+
+            color: hotpink;
+
+            margin-bottom: 10px;
+
+        }
+
+        .price {
+
+            color: deeppink;
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+        }
+
+        /* QUANTITY */
+
+        .quantity {
+
+            display: flex;
+
+            align-items: center;
+
+        }
+
+        .quantity button {
+
+            width: 35px;
+
+            height: 35px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: hotpink;
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+        }
+
+        .quantity span {
+
+            margin: 0 10px;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+        }
+
+        /* REMOVE */
+
+        .remove-btn {
+
+            background: crimson;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 18px;
+
+            border-radius: 20px;
+
+            cursor: pointer;
+
+        }
+
+        /* SUMMARY */
+
+        .summary {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            margin-top: 30px;
+
+        }
+
+        .summary h2 {
+
+            color: hotpink;
+
+        }
+
+        .total {
+
+            color: deeppink;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            margin-top: 15px;
+
+        }
+
+        nav button {
+            background-color: #ffe6f2;
+            color: #ff69b4;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 1s;
+        }
+
+        nav button:hover {
+            background-color: deeppink;
+            color: rgb(248, 245, 247);
+            transform: scale(1.2);
+        }
+
+        .confirm-btn {
+
+            width: 100%;
+            border: none;
+            background-color: deeppink;
+            color: white;
+            margin-top: 25px;
+            padding: 18px;
+            display: grid;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 20px;
+            transition: 1s;
+            letter-spacing: 1px;
+            border-radius: 40px;
+        }
+
+        .confirm-btn:hover {
+            background-color: hotpink;
+            color: white;
+            transform: scale(1);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .live-chat {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #fc71ce;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            animation: move 3s infinite alternate;
+        }
+
+        @keyframes move {
+            from {
+                letter-spacing: 2px;
+            }
+
+            to {
+                letter-spacing: 8px;
+            }
+        }
+
+        .footer {
+            background: rgb(66, 60, 60);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer h2 {
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            margin: 15px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .copy {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>
+
+            🛒🌸Shopwithoma🌸🛍️.
+
+        </h1>
+        <nav>
+            <nav>
+                <a href="index.html">
+                    <button>Home</button>
+                </a>
+                <a href="about.html">
+                    <button>About Us</button>
+                </a>
+                <a href="contact.html">
+                    <button>Contact Us</button>
+                </a>
+                <a href="product.html">
+                    <button>Collections</button>
+                </a>
+
+            </nav>
+        </nav>
+    </header>
+
+
+    <div class="cart-container" id="cart-container">
+
+    </div>
+
+
+    <div class="summary">
+
+        <h2>Order Summary</h2>
+
+        <p id="item-count">
+
+            Items: 0
+
+        </p>
+
+        <p>
+
+            Delivery Fee: ₦1,000
+
+        </p>
+
+        <p class="total" id="total-price">
+
+            Total: ₦0
+
+        </p>
+        <a href="proceed.html">
+            <button class="confirm-btn">Proceed to Checkout</button>
+        </a>
+
+    </div>
+    <a href="http://wa.me/2348134169325" class="live-chat" target="_blank">
+        🌸
+    </a>
+
+    <footer class="footer">
+
+        <h2>shopwithoma</h2>
+
+        <p>Your favorite fashion and lifestyle store.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="product.html">Shop</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p class="copy">
+            © 2026 Oma Store. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        /* CART DATA */
+
+        let cart = [
+
+            {
+
+                name: "Pink Sneakers",
+
+                price: 25000,
+
+                image: "images/shoe1.jpg",
+
+                quantity: 1
+
+            },
+
+            {
+
+                name: "Luxury Hand Bag",
+
+                price: 18000,
+
+                image: "images/bag1.jpg",
+
+                quantity: 2
+
+            }
+
+        ];
+
+
+        /* SAVE CART */
+
+        function saveCart() {
+
+            localStorage.setItem(
+                "omaCart",
+                JSON.stringify(cart)
+            );
+
+        }
+
+
+        /* LOAD CART */
+
+        function loadCart() {
+
+            let storedCart =
+                localStorage.getItem("omaCart");
+
+            if (storedCart) {
+
+                cart = JSON.parse(storedCart);
+
+            }
+
+            displayCart();
+
+        }
+
+
+        /* DISPLAY CART */
+
+        function displayCart() {
+
+            let container =
+                document.getElementById(
+                    "cart-container"
+                );
+
+            container.innerHTML = "";
+
+            let total = 1000;
+
+            let itemCount = 0;
+
+            cart.forEach((item, index) => {
+
+                itemCount += item.quantity;
+
+                total += item.price * item.quantity;
+
+                container.innerHTML += `
+
+<div class="cart-item">
+
+<img src="${item.image}">
+
+<div class="product-info">
+
+<h3>${item.name}</h3>
+
+<p class="price">
+
+₦${item.price.toLocaleString()}
+
+</p>
+
+</div>
+
+
+<div class="quantity">
+
+<button onclick="decreaseQuantity(${index})">
+
+-
+
+</button>
+
+<span>
+
+${item.quantity}
+
+</span>
+
+<button onclick="increaseQuantity(${index})">
+
++
+
+</button>
+
+</div>
+
+
+<button class="remove-btn"
+onclick="removeItem(${index})">
+
+Remove
+
+</button>
+
+</div>
+
+`;
+
+            });
+
+
+            document.getElementById(
+                "item-count"
+            ).innerText =
+                "Items: " + itemCount;
+
+
+            document.getElementById(
+                "total-price"
+            ).innerText =
+                "Total: ₦" + total.toLocaleString();
+
+
+            saveCart();
+
+        }
+
+
+        /* INCREASE */
+
+        function increaseQuantity(index) {
+
+            cart[index].quantity++;
+
+            displayCart();
+
+        }
+
+
+        /* DECREASE */
+
+        function decreaseQuantity(index) {
+
+            if (cart[index].quantity > 1) {
+
+                cart[index].quantity--;
+
+                displayCart();
+
+            }
+
+        }
+
+
+        /* REMOVE */
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            displayCart();
+
+        }
+
+
+        /* LOAD PAGE */
+
+        loadCart();
+
+    </script>
+
+</body>
+
+</html>

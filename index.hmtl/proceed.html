@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - Shop with Oma</title>
+
+    <style>
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            background-color: #ffe6f2;
+
+            font-family: Arial, sans-serif;
+
+        }
+
+        /* Header */
+
+        header {
+
+            background-color: hotpink;
+
+            padding: 20px;
+
+            text-align: center;
+
+        }
+
+        header h1 {
+
+            color: white;
+
+            font-size: 40px;
+
+        }
+
+        /* Container */
+
+        .checkout-container {
+
+            width: 80%;
+
+            max-width: 900px;
+
+            margin: 40px auto;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 30px;
+
+        }
+
+        /* Boxes */
+
+        .box {
+
+            background-color: white;
+
+            padding: 30px;
+
+            border-radius: 25px;
+
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+
+        }
+
+        .box h2 {
+
+            color: hotpink;
+
+            margin-bottom: 20px;
+
+        }
+
+        /* Inputs */
+
+        input,
+        textarea {
+
+            width: 100%;
+
+            padding: 15px;
+
+            margin-top: 15px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            background-color: #f5f5f5;
+
+            font-size: 16px;
+
+        }
+
+        textarea {
+
+            height: 120px;
+
+        }
+
+        /* Order Summary */
+
+        .summary p {
+
+            margin-top: 15px;
+
+            font-size: 18px;
+
+        }
+
+        .total {
+
+            color: deeppink;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+        }
+
+        /* Payment Methods */
+
+        .payment-method {
+
+            background-color: #f3f3f3;
+
+            padding: 15px;
+
+            border-radius: 15px;
+
+            margin-top: 15px;
+
+            font-weight: bold;
+
+        }
+
+        /* Confirm Button */
+
+        .confirm-btn {
+
+            width: 100%;
+
+            margin-top: 25px;
+
+            background-color: deeppink;
+
+            color: white;
+
+            border: none;
+
+            padding: 18px;
+
+            border-radius: 30px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+        .confirm-btn:hover {
+
+            background-color: hotpink;
+
+        }
+
+        .live-chat {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #fc71ce;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            text-decoration: none;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            animation: move 3s infinite alternate;
+        }
+
+        @keyframes move {
+            from {
+                letter-spacing: 2px;
+            }
+
+            to {
+                letter-spacing: 8px;
+            }
+        }
+
+        .checkout-btn {
+            width: 100%;
+
+            margin-top: 25px;
+
+            background-color: deeppink;
+
+            color: white;
+
+            border: none;
+
+            padding: 18px;
+
+            border-radius: 30px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+        }
+
+        .checkout-btn:hover {
+            background-color: #fc71ce;
+        }
+
+        .footer {
+            background: rgb(66, 60, 60);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        .footer h2 {
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            margin: 15px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .copy {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+
+    <header>
+
+        <h1>
+
+            Checkout🌸🛍️.
+
+        </h1>
+
+    </header>
+
+
+    <!-- Checkout Container -->
+
+    <div class="checkout-container">
+
+
+        <!-- Customer Information -->
+
+        <div class="box">
+
+            <h2>Customer Information</h2>
+            <form action="https://formsubmit.co/shopwithoma2@gmail.com" method="post">
+                <input type="text" name="name" placeholder="🌸Full Name🌸">
+
+                <input type="text" name="Number🌸" placeholder="🌸Phone Number🌸">
+
+                <input type="email" name="Email" placeholder="🌸Email Address🌸">
+
+                <textarea name="Address" placeholder="🌸Delivery Address🌸"></textarea>
+                <button class="checkout-btn" type="submit">place Order</button>
+            </form>
+        </div>
+
+
+        <!-- Order Summary -->
+
+        <div class="box summary">
+
+            <h2>Order Summary</h2>
+
+            <div id="checkout-items">
+
+            </div>
+
+            <p id="subtotal">
+
+                Subtotal: ₦0
+
+            </p>
+
+            <p id="delivery-fee">
+
+                Delivery Fee: ₦1,000
+
+            </p>
+
+            <p class="total" id="checkout-total">
+
+                Total: ₦0
+
+            </p>
+
+        </div>
+
+        <!-- Payment -->
+
+        <h2 style="margin-top:30px;">
+
+            Payment Method
+
+        </h2>
+
+
+
+
+        <!-- Confirm Order -->
+        <a href="bank.html">
+            <button class="confirm-btn">
+                Banck Transfer
+            </button>
+        </a>
+    </div>
+
+    </div>
+    <a href="http://wa.me/2348134169325" class="live-chat" target="_blank">
+        🌸
+    </a>
+
+    <footer class="footer">
+
+        <h2>shopwithoma</h2>
+
+        <p>Your favorite fashion and lifestyle store.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="product.html">Shop</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p class="copy">
+            © 2026 Oma Store. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script>
+
+        /* GET CART */
+
+        let cart = JSON.parse(
+            localStorage.getItem("omaCart")
+        ) || [];
+
+
+        /* HTML ELEMENTS */
+
+        let checkoutItems =
+            document.getElementById(
+                "checkout-items"
+            );
+
+        let subtotalText =
+            document.getElementById(
+                "subtotal"
+            );
+
+        let totalText =
+            document.getElementById(
+                "checkout-total"
+            );
+
+
+        /* DELIVERY */
+
+        let deliveryFee = 1000;
+
+
+        /* SUBTOTAL */
+
+        let subtotal = 0;
+
+
+        /* SHOW PRODUCTS */
+
+        cart.forEach(item => {
+
+            let itemTotal =
+                item.price * item.quantity;
+
+            subtotal += itemTotal;
+
+
+            checkoutItems.innerHTML += `
+
+    <p>
+
+        ${item.name}
+
+        × ${item.quantity}
+
+        = ₦${itemTotal.toLocaleString()}
+
+    </p>
+
+    `;
+
+        });
+
+
+        /* FINAL TOTAL */
+
+        let finalTotal =
+            subtotal + deliveryFee;
+
+
+        /* DISPLAY VALUES */
+
+        subtotalText.innerText =
+
+            "Subtotal: ₦" +
+            subtotal.toLocaleString();
+
+
+        totalText.innerText =
+
+            "Total: ₦" +
+            finalTotal.toLocaleString();
+
+    </script>
+
+</body>
+
+</html>

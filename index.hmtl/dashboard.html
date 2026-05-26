@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#ffe4ec;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:220px;
+    height:100vh;
+    background:#ff1493;
+    position:fixed;
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    text-align:center;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    margin-top:15px;
+    background:#ff69b4;
+    padding:10px;
+    border-radius:8px;
+}
+
+/* MAIN */
+.main{
+    margin-left:250px;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-top:20px;
+}
+
+/* FORM */
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:1px solid pink;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    background:#ff1493;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* PRODUCT LIST */
+.product{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>Admin 💖</h2>
+
+    <a href="#">Dashboard</a>
+    <a href="#">Products</a>
+    <a href="#">Orders</a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h1>Product Dashboard 💕</h1>
+
+    <!-- ADD PRODUCT -->
+    <div class="card">
+
+        <h3>Add Product</h3>
+
+        <input type="text" id="productName" placeholder="Product Name">
+
+        <input type="number" id="productPrice" placeholder="Product Price">
+
+        <button onclick="addProduct()">Add Product</button>
+        <div id="productList"></div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="card">
+
+        <h3>Products</h3>
+
+        <div id="productList"></div>
+
+    </div>
+
+</div>
+
+<!-- FIREBASE -->
+<script type="module">
+
+import { initializeApp }
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+
+getFirestore,
+collection,
+addDoc,
+getDocs
+
+}
+
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+
+// 🔥 YOUR FIREBASE CONFIG
+const firebaseConfig = {
+  apiKey: "AIzaSyBToSllXJbJdVX9_0kWvwhywaCWQUf7nvc",
+  authDomain: "oma-hue.firebaseapp.com",
+  projectId: "oma-hue",
+  storageBucket: "oma-hue.firebasestorage.app",
+  messagingSenderId: "656010061061",
+  appId: "1:656010061061:web:54fb2099279cc07c3e836c"
+};
+
+
+
+// INITIALIZE
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+
+// ADD PRODUCT
+window.addProduct = async function(){
+
+    const name =
+    document.getElementById("productName").value;
+
+    const price =
+    document.getElementById("productPrice").value;
+
+    if(name === "" || price === ""){
+        alert("Fill all fields");
+        return;
+    }
+
+    await addDoc(collection(db, "products"), {
+
+        name:name,
+        price:price
+
+    });
+
+    alert("Product Added 💖");
+
+    loadProducts();
+}
+
+
+// LOAD PRODUCTS
+async function loadProducts(){
+
+    const productList =
+    document.getElementById("productList");
+
+    productList.innerHTML = "";
+
+    const querySnapshot =
+    await getDocs(collection(db, "products"));
+
+    querySnapshot.forEach((doc) => {
+
+        const product = doc.data();
+
+        productList.innerHTML += `
+
+        <div class="product">
+
+            <h4>${product.name}</h4>
+
+            <p>$${product.price}</p>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+// LOAD ON START
+loadProducts();
+
+</script>
+
+</body>
+</html>
+
